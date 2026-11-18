@@ -6,6 +6,41 @@ import { IKlesFieldConfig } from '../interfaces/field.config.interface';
 import { KlesFormInputComponent } from './input.component';
 import { KlesFormListFieldComponent } from './list-field.component';
 
+describe('KlesFormListFieldComponent literal names', () => {
+    it('renders populated lists with periods in their name and keeps row UI when adding and deleting', () => {
+        const name = 'parameter-mail.send-attachments';
+        TestBed.configureTestingModule({
+            imports: [KlesDynamicFormComponent, NoopAnimationsModule],
+        });
+        const fixture = TestBed.createComponent(KlesDynamicFormComponent);
+        fixture.componentRef.setInput('fields', [{
+            name,
+            component: KlesFormListFieldComponent,
+            value: [{ fileId: 'stored-file' }],
+            collections: [{ name: 'fileId', component: KlesFormInputComponent }],
+        } satisfies IKlesFieldConfig]);
+        fixture.detectChanges();
+
+        const list = fixture.debugElement.query(By.directive(KlesFormListFieldComponent)).componentInstance as KlesFormListFieldComponent;
+        expect(fixture.componentInstance.ui.get([name])).toBe(list.subUi);
+        expect((fixture.nativeElement.querySelector('input') as HTMLInputElement).value).toBe('stored-file');
+        list.getRowUi(0).get(['fileId'])!.patchValue({ appearance: 'outline' });
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelectorAll('.mat-form-field-appearance-outline').length).toBe(1);
+
+        list.addField();
+        fixture.detectChanges();
+        const remainingUi = list.getRowUi(1);
+        list.formArray.at(1).get(['fileId'])!.setValue('added-file');
+        list.deleteField(0);
+        fixture.detectChanges();
+
+        expect(list.getRowUi(0)).toBe(remainingUi);
+        expect(fixture.componentInstance.form.getRawValue()[name]).toEqual([jasmine.objectContaining({ fileId: 'added-file' })]);
+        expect((fixture.nativeElement.querySelector('input') as HTMLInputElement).value).toBe('added-file');
+    });
+});
+
 describe('KlesFormListFieldComponent visibility', () => {
     it('preserves hidden controls and values in existing and added rows and when visibility changes', async () => {
         TestBed.configureTestingModule({

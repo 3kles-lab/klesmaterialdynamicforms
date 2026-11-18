@@ -55,7 +55,7 @@ export class KlesFormListFieldComponent extends KlesFieldAbstract implements OnI
     }
 
     ngOnInit(): void {
-        this.subUi = this.ui?.get(this.field.name) as ArrayUiState;
+        this.subUi = this.ui?.get([this.field.name]) as ArrayUiState;
         super.ngOnInit();
     }
 
