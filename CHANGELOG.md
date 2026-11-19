@@ -1,3 +1,10 @@
+## [22.11.1](http://gitlab.3kles.local/3kles/lib/angular/material/klesmaterialdynamicforms/compare/v22.11.0...v22.11.1) (2026-11-19)
+
+
+### Bug Fixes
+
+* ui access field for list component ([91f6a6d](http://gitlab.3kles.local/3kles/lib/angular/material/klesmaterialdynamicforms/commit/91f6a6df36e86e36b56a7eedf1325b6841679b6f))
+
 # [22.11.0](http://gitlab.3kles.local/3kles/lib/angular/material/klesmaterialdynamicforms/compare/v22.10.0...v22.11.0) (2026-11-13)
 
 
