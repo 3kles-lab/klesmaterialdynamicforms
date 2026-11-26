@@ -8,6 +8,24 @@
 
 Check out the [changelog](./CHANGELOG.md) to check all the latest changes.
 
+## Changing language at runtime
+
+Update the injected `KlesDynamicFormIntl` instance when your application's
+language changes, then emit `changes.next()` to refresh the copy confirmation,
+image error messages, and clear button labels. Use `clear` for clearing a field
+and `clearSearch` for clearing a search.
+
+```typescript
+Object.assign(intl, {
+  copy: 'Valeur copiée',
+  clear: 'Effacer',
+  clearSearch: 'Effacer la recherche',
+  imageUploadInvalidType: 'Format d’image non pris en charge.',
+  imageUploadMaxSize: 'L’image dépasse la taille maximale autorisée.',
+});
+intl.changes.next();
+```
+
 ## Models
 
 ### List fields
@@ -177,6 +195,38 @@ controls. `layoutGroup` is deliberately distinct from the existing data-bearing
 `EnumType.group`. The legacy `row`, `column`, `wrap`, and `EnumType.group` APIs
 are unchanged.
 
+
+### Section presentation
+
+Set `presentation` on a `section` to choose its outer decoration:
+
+- `'plain'`: no border or separator.
+- `'separator'`: a bottom separator.
+- `'outlined'`: a rounded border with 4px of inner padding at the top and bottom
+  for non-collapsible sections. Collapsible sections keep their existing inner
+  spacing. Neither variant adds horizontal padding.
+
+All non-collapsible sections reserve 4px above their title, including plain sections
+and sections with no explicit presentation.
+
+Outlined sections reserve 8px below their border when followed by another element.
+A section with a bottom separator also reserves 8px when immediately followed by
+an outlined section. Consecutive separator sections remain flush, whether open or closed.
+Override `--kles-section-spacing` to adjust this outer spacing.
+
+This works with both collapsible and non-collapsible sections. When omitted,
+collapsible sections keep their bottom separator and other sections remain plain.
+It does not change nested sections or child fields' Material `appearance` (`'fill'` / `'outline'`).
+
+```typescript
+const fields: KlesFormElement[] = [{
+  type: 'section',
+  title: 'Account information',
+  presentation: 'outlined',
+  collapsible: true,
+  fields: [{ name: 'email', component: KlesFormInputComponent, appearance: 'outline' }],
+}];
+```
 
 ### Collapsible sections
 

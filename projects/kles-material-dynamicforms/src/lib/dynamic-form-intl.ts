@@ -1,12 +1,18 @@
-import { Injectable } from '@angular/core';
+import { ChangeDetectorRef, Injectable, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subject } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
 })
 export class KlesDynamicFormIntl {
+    /** Emit after updating the translated labels for the current language. */
+    readonly changes = new Subject<void>();
+
     loading = 'Loading';
     phoneInvalid = 'Invalid international phone number.';
     selectAll = 'Select all';
+    clear = 'Clear';
     clearSearch = 'Clear';
     search = 'Search';
     add = 'Add';
@@ -28,4 +34,11 @@ export class KlesDynamicFormIntl {
     imageUploadDelete = 'Delete';
     imageUploadInvalidType = 'Unsupported image format.';
     imageUploadMaxSize = 'The image exceeds the maximum allowed size.';
+}
+
+export function injectKlesDynamicFormIntl(): KlesDynamicFormIntl {
+    const intl = inject(KlesDynamicFormIntl);
+    const changeDetector = inject(ChangeDetectorRef);
+    intl.changes?.pipe(takeUntilDestroyed()).subscribe(() => changeDetector.markForCheck());
+    return intl;
 }

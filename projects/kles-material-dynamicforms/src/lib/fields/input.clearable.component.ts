@@ -2,13 +2,15 @@ import { OnInit, Component, OnDestroy } from '@angular/core';
 import { KlesFormInputComponent } from './input.component';
 import { CommonModule } from '@angular/common';
 import { MatAutocompleteModule, MatOption } from '@angular/material/autocomplete';
+import { MatIconButton } from '@angular/material/button';
+import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatErrorMessageDirective } from '../directive/mat-error-message.directive';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIcon } from '@angular/material/icon';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatTooltip } from '@angular/material/tooltip';
 import { KlesComponentDirective } from '../directive/dynamic-component.directive';
-import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { MatInput } from '@angular/material/input';
 import { KlesFocusTargetDirective } from '../directive/focus-target.directive';
 
 @Component({
@@ -78,7 +80,7 @@ import { KlesFocusTargetDirective } from '../directive/focus-target.directive';
                 />
             }
             @if (!group.controls[field.name].disabled) {
-                <button matSuffix matIconButton aria-label="Clear" type="button" (click)="group.controls[field.name].reset()">
+                <button matSuffix matIconButton [attr.aria-label]="intl.clear" type="button" (click)="group.controls[field.name].reset()">
                     <mat-icon>close</mat-icon>
                 </button>
             }
@@ -92,7 +94,7 @@ import { KlesFocusTargetDirective } from '../directive/focus-target.directive';
     styles: ['mat-form-field {width: calc(100%)}'],
     styleUrls: ['../styles/loading-select.style.scss'],
     standalone: true,
-    imports: [CommonModule, ReactiveFormsModule, MatAutocompleteModule, MatErrorMessageDirective, MatProgressSpinner, MatIcon, MatTooltip, KlesComponentDirective, MatOption, MatInput, MatLabel, MatFormField, KlesFocusTargetDirective],
+    imports: [CommonModule, ReactiveFormsModule, MatAutocompleteModule, MatErrorMessageDirective, MatProgressSpinner, MatIcon, MatIconButton, MatTooltip, KlesComponentDirective, MatOption, MatInput, MatLabel, MatFormField, MatSuffix, KlesFocusTargetDirective],
 })
 export class KlesFormInputClearableComponent extends KlesFormInputComponent implements OnInit, OnDestroy {
     ngOnDestroy(): void {

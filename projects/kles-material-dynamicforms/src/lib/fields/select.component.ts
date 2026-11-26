@@ -13,7 +13,7 @@ import { debounce, startWith } from 'rxjs/operators';
 import { FieldMapper } from '../decorators/component.decorator';
 import { MatErrorMessageDirective } from '../directive/mat-error-message.directive';
 import { KlesComponentDirective } from '../directive/dynamic-component.directive';
-import { KlesDynamicFormIntl } from '../dynamic-form-intl';
+import { injectKlesDynamicFormIntl } from '../dynamic-form-intl';
 import { EnumType } from '../enums/type.enum';
 
 import { KlesTransformPipe } from '../pipe/transform.pipe';
@@ -203,7 +203,7 @@ export class KlesFormSelectComponent extends KlesFieldAbstract implements OnInit
     readonly filteredOptions = signal<any[]>([]);
     readonly filteredOptionGroups = signal<IKlesSelectOptionGroup[]>([]);
 
-    readonly intl = inject(KlesDynamicFormIntl);
+    readonly intl = injectKlesDynamicFormIntl();
     protected readonly changeDetectorRef = inject(ChangeDetectorRef);
 
     private readonly matSelect = viewChild(MatSelect);

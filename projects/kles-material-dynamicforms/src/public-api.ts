@@ -113,7 +113,7 @@ export * from './lib/selection/selection-model';
 export * from './lib/utils/destroyable.guard';
 
 /**INTL */
-export * from './lib/dynamic-form-intl';
+export { KlesDynamicFormIntl } from './lib/dynamic-form-intl';
 
 /**UI */
 export * from './lib/ui/array.ui';

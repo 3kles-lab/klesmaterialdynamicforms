@@ -17,6 +17,7 @@ import { KlesTransformPipe } from '../pipe/transform.pipe';
 import { KlesComponentDirective } from '../directive/dynamic-component.directive';
 import { MatOption } from '@angular/material/core';
 import { KlesFocusTargetDirective } from '../directive/focus-target.directive';
+import { injectKlesDynamicFormIntl } from '../dynamic-form-intl';
 @Component({
     selector: 'kles-form-selection-list-search',
     template: `
@@ -26,7 +27,7 @@ import { KlesFocusTargetDirective } from '../directive/focus-target.directive';
                 <mat-label>{{ label() }}</mat-label>
                 }
                 <input klesFocusTarget matInput [placeholder]="placeholder()" [formControl]="searchControl" />
-                <button matSuffix matIconButton type="button" aria-label="Clear" [disabled]="disabled()" (click)="searchControl.reset(); $event.stopPropagation()">
+                <button matSuffix matIconButton type="button" [attr.aria-label]="intl.clearSearch" [disabled]="disabled()" (click)="searchControl.reset(); $event.stopPropagation()">
                     <mat-icon>close</mat-icon>
                 </button>
             </mat-form-field>
@@ -79,6 +80,7 @@ import { KlesFocusTargetDirective } from '../directive/focus-target.directive';
     imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, ScrollingModule, KlesTransformPipe, KlesComponentDirective, MatListModule, KlesFocusTargetDirective],
 })
 export class KlesFormSelectionListSearchComponent extends KlesFieldAbstract implements OnInit, OnDestroy {
+    readonly intl = injectKlesDynamicFormIntl();
     selection!: KlesSelectionModel<any>;
     options$: Observable<any[]> = of([]);
     searchControl = new FormControl<string | null>('');

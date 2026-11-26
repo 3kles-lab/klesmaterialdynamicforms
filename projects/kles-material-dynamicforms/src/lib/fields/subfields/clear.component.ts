@@ -8,11 +8,12 @@ import { MatIconButton } from '@angular/material/button';
 import { FIELD, GROUP, SIBLING_FIELDS } from '../../token';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { combineLatest, map, startWith } from 'rxjs';
+import { injectKlesDynamicFormIntl } from '../../dynamic-form-intl';
 
 @Component({
     selector: 'kles-form-clear',
     template: `
-        <button [disabled]="disabled()" matIconButton aria-label="Clear" type="button" (click)="clear($event)">
+        <button [disabled]="disabled()" matIconButton [attr.aria-label]="intl.clear" type="button" (click)="clear($event)">
             <mat-icon>close</mat-icon>
         </button>
     `,
@@ -23,6 +24,7 @@ export class KlesFormClearComponent implements IKlesClearControl {
     readonly field = inject<IKlesFieldConfig>(FIELD);
     readonly group = inject<FormGroup<any>>(GROUP);
     readonly siblingFields = inject<IKlesFieldConfig[]>(SIBLING_FIELDS);
+    readonly intl = injectKlesDynamicFormIntl();
 
     disabled: Signal<boolean>;
 

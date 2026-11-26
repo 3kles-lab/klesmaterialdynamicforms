@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { IKlesField } from '../../interfaces/field.interface';
 import { IKlesFieldConfig } from '../../interfaces/field.config.interface';
 import { FIELD, GROUP, SIBLING_FIELDS } from '../../token';
-import { KlesDynamicFormIntl } from '../../dynamic-form-intl';
+import { injectKlesDynamicFormIntl } from '../../dynamic-form-intl';
 
 @Component({
     selector: 'kles-form-copy',
@@ -26,10 +26,12 @@ export class KlesFormCopyComponent implements IKlesField {
     readonly field = inject<IKlesFieldConfig>(FIELD);
     readonly group = inject<FormGroup<any>>(GROUP);
     readonly siblingFields = inject<IKlesFieldConfig[]>(SIBLING_FIELDS);
-    readonly intl = inject(KlesDynamicFormIntl);
+    readonly intl = injectKlesDynamicFormIntl();
     private readonly clipboard = inject(Clipboard);
 
-    readonly tooltipText = this.intl.copy;
+    get tooltipText(): string {
+        return this.intl.copy;
+    }
 
     copy(event: MouseEvent): void {
         event.stopPropagation();
@@ -37,6 +39,7 @@ export class KlesFormCopyComponent implements IKlesField {
         this.clipboard.copy(copyText);
 
         const tooltip = this.tooltip();
+        tooltip.message = this.tooltipText;
         tooltip.disabled = false;
         tooltip.show();
         setTimeout(() => {

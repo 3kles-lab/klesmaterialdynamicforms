@@ -14,7 +14,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatOptionModule } from '@angular/material/core';
 import { MatErrorMessageDirective } from '../directive/mat-error-message.directive';
 import { KlesComponentDirective } from '../directive/dynamic-component.directive';
-import { KlesDynamicFormIntl } from '../dynamic-form-intl';
+import { injectKlesDynamicFormIntl } from '../dynamic-form-intl';
 import { MatIconModule } from '@angular/material/icon';
 import { KlesFocusTargetDirective } from '../directive/focus-target.directive';
 
@@ -121,7 +121,7 @@ export class KlesFormInputComponent extends KlesFieldAbstract implements OnInit,
     private isFocused = new Subject<boolean>();
     isLoading = signal(false);
 
-    public intl = inject(KlesDynamicFormIntl);
+    public intl = injectKlesDynamicFormIntl();
 
     constructor() {
         super();

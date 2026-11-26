@@ -4,6 +4,7 @@ import { AbstractControl } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Subscription } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 import { FieldMapper } from '../decorators/component.decorator';
 import { KlesDynamicFormIntl } from '../dynamic-form-intl';
@@ -13,6 +14,8 @@ import { KlesFieldAbstract } from './field.abstract';
 
 const DEFAULT_MAX_FILE_SIZE = 2 * 1024 * 1024;
 const DEFAULT_ACCEPT = 'image/jpeg,image/png,image/webp';
+
+type ImageUploadError = 'imageFileType' | 'imageFileSize';
 
 @FieldMapper({ type: EnumType.imageUpload })
 @Component({
@@ -157,6 +160,7 @@ export class KlesFormImageUploadComponent extends KlesFieldAbstract implements O
     private readonly imageRemoved = signal(false);
     private readonly controlValue = signal<unknown>(this.control.value);
     private controlSubscription?: Subscription;
+    private activeError: ImageUploadError | null = null;
 
     readonly options = computed(() => this.field.imageUploadOptions ?? {});
     readonly accept = computed(() => this.field.accept || DEFAULT_ACCEPT);
@@ -173,6 +177,7 @@ export class KlesFormImageUploadComponent extends KlesFieldAbstract implements O
 
     override ngOnInit(): void {
         super.ngOnInit();
+        this.intl.changes?.pipe(takeUntil(this._onDestroy)).subscribe(() => this.updateErrorMessage());
         this.controlSubscription = this.control.valueChanges.subscribe((value) => {
             this.controlValue.set(value);
             if (!value) {
@@ -200,17 +205,16 @@ export class KlesFormImageUploadComponent extends KlesFieldAbstract implements O
         }
 
         if (!this.isAccepted(file)) {
-            this.rejectFile('imageFileType', this.options().invalidTypeMessage ?? this.intl.imageUploadInvalidType);
+            this.rejectFile('imageFileType');
             return;
         }
 
         if (file.size > (this.options().maxFileSize ?? DEFAULT_MAX_FILE_SIZE)) {
-            this.rejectFile('imageFileSize', this.options().maxFileSizeMessage ?? this.intl.imageUploadMaxSize);
+            this.rejectFile('imageFileSize');
             return;
         }
 
         this.clearImageErrors();
-        this.errorMessage.set(null);
         this.clearLocalPreview();
         this.localPreviewUrl.set(URL.createObjectURL(file));
         this.imageRemoved.set(false);
@@ -228,7 +232,6 @@ export class KlesFormImageUploadComponent extends KlesFieldAbstract implements O
 
     deleteImage(): void {
         this.clearImageErrors();
-        this.errorMessage.set(null);
         this.clearLocalPreview();
         this.imageRemoved.set(true);
         this.control.setValue(null);
@@ -265,23 +268,37 @@ export class KlesFormImageUploadComponent extends KlesFieldAbstract implements O
         });
     }
 
-    private rejectFile(errorKey: string, message: string): void {
+    private rejectFile(errorKey: ImageUploadError): void {
         const input = this.fileInput()?.nativeElement;
         if (input) {
             input.value = '';
         }
 
         this.clearImageErrors();
-        this.errorMessage.set(message);
+        this.activeError = errorKey;
+        this.updateErrorMessage();
         this.control.setErrors({ ...(this.control.errors ?? {}), [errorKey]: true });
         this.control.markAsTouched();
     }
 
     private clearImageErrors(): void {
+        this.activeError = null;
+        this.errorMessage.set(null);
         const errors = { ...(this.control.errors ?? {}) };
         delete errors['imageFileType'];
         delete errors['imageFileSize'];
         this.control.setErrors(Object.keys(errors).length ? errors : null);
+    }
+
+    private updateErrorMessage(): void {
+        switch (this.activeError) {
+            case 'imageFileType':
+                this.errorMessage.set(this.options().invalidTypeMessage ?? this.intl.imageUploadInvalidType);
+                break;
+            case 'imageFileSize':
+                this.errorMessage.set(this.options().maxFileSizeMessage ?? this.intl.imageUploadMaxSize);
+                break;
+        }
     }
 
     private clearLocalPreview(): void {
