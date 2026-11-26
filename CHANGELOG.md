@@ -1,3 +1,10 @@
+## [22.11.2](http://gitlab.3kles.local/3kles/lib/angular/material/klesmaterialdynamicforms/compare/v22.11.1...v22.11.2) (2026-11-26)
+
+
+### Bug Fixes
+
+* translation with intl ([a5e71ad](http://gitlab.3kles.local/3kles/lib/angular/material/klesmaterialdynamicforms/commit/a5e71ad1c47611229e5ecc9b3873d319e06f5602))
+
 ## [22.11.1](http://gitlab.3kles.local/3kles/lib/angular/material/klesmaterialdynamicforms/compare/v22.11.0...v22.11.1) (2026-11-19)
 
 
